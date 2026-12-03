@@ -1,3 +1,4 @@
+ feature/django-student-management
 from django.shortcuts import render
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
@@ -32,3 +33,18 @@ def student_api(request):
             return Response(serializer.data, status=201)
 
         return Response(serializer.errors, status=400)
+=======
+from django.http import HttpResponse
+
+
+def home(request):
+    return HttpResponse("Welcome to Student Management!")
+
+
+def about(request):
+    return HttpResponse("This is a Student Management Application.")
+
+
+def contact(request):
+    return HttpResponse("Contact us at student@gmail.com")
+main
