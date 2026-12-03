@@ -3,19 +3,11 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-feature/django-student-management
 SECRET_KEY = 'django-insecure-student-management-development-key-12345'
 
 DEBUG = True
 
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
-=======
-SECRET_KEY = 'django-insecure-beginner-project-key'
-
-DEBUG = True
-
-ALLOWED_HOSTS = []
- main
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -24,11 +16,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
- feature/django-student-management
 
     'rest_framework',
-=======
- main
     'students',
 ]
 
@@ -51,10 +40,7 @@ TEMPLATES = [
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
- feature/django-student-management
                 'django.template.context_processors.debug',
-=======
-main
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
@@ -65,11 +51,8 @@ main
 
 WSGI_APPLICATION = 'myproject.wsgi.application'
 
- feature/django-student-management
 ASGI_APPLICATION = 'myproject.asgi.application'
 
-=======
- main
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -77,7 +60,6 @@ DATABASES = {
     }
 }
 
- feature/django-student-management
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -92,9 +74,6 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
-=======
-AUTH_PASSWORD_VALIDATORS = []
- main
 
 LANGUAGE_CODE = 'en-us'
 
