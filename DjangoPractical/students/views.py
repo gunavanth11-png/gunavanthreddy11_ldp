@@ -1,9 +1,9 @@
- feature/django-student-management
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from .models import Student
+from .forms import StudentForm
 from .serializers import StudentSerializer
 
 
@@ -17,6 +17,58 @@ def student_list(request):
     )
 
 
+def student_create(request):
+    if request.method == 'POST':
+        form = StudentForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('student_list')
+
+    else:
+        form = StudentForm()
+
+    return render(
+        request,
+        'students/student_form.html',
+        {'form': form, 'title': 'Add Student'}
+    )
+
+
+def student_update(request, id):
+    student = get_object_or_404(Student, id=id)
+
+    if request.method == 'POST':
+        form = StudentForm(request.POST, instance=student)
+
+        if form.is_valid():
+            form.save()
+            return redirect('student_list')
+
+    else:
+        form = StudentForm(instance=student)
+
+    return render(
+        request,
+        'students/student_form.html',
+        {'form': form, 'title': 'Update Student'}
+    )
+
+
+def student_delete(request, id):
+    student = get_object_or_404(Student, id=id)
+
+    if request.method == 'POST':
+        student.delete()
+        return redirect('student_list')
+
+    return render(
+        request,
+        'students/student_confirm_delete.html',
+        {'student': student}
+    )
+
+
 @api_view(['GET', 'POST'])
 def student_api(request):
 
@@ -25,7 +77,7 @@ def student_api(request):
         serializer = StudentSerializer(students, many=True)
         return Response(serializer.data)
 
-    if request.method == 'POST':
+    elif request.method == 'POST':
         serializer = StudentSerializer(data=request.data)
 
         if serializer.is_valid():
@@ -33,18 +85,3 @@ def student_api(request):
             return Response(serializer.data, status=201)
 
         return Response(serializer.errors, status=400)
-=======
-from django.http import HttpResponse
-
-
-def home(request):
-    return HttpResponse("Welcome to Student Management!")
-
-
-def about(request):
-    return HttpResponse("This is a Student Management Application.")
-
-
-def contact(request):
-    return HttpResponse("Contact us at student@gmail.com")
-main
